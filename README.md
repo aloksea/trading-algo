@@ -56,32 +56,34 @@ pip install -r requirements.txt  # You may need to generate this from pyproject.
 
 ### 3. Running Strategies
 
-Strategies should be placed in the `strategy/` folder.
+All strategies are located in the `strategy/` directory. To run a strategy, use the main entry point `system/main.py` and specify the strategy name using the `--strategy` argument.
 
-#### Running the Survivor Strategy
-
-
-**Basic usage (using default config):**
+**General Usage:**
 ```bash
-cd strategy/
-python survivor.py
+python system/main.py --strategy <strategy_name>
 ```
 
-**With custom parameters:**
-```bash
-cd strategy/
-python survivor.py \
-    --symbol-initials NIFTY25JAN30 \
-    --pe-gap 25 --ce-gap 25 \
-    --pe-quantity 50 --ce-quantity 50 \
-    --min-price-to-sell 15
-```
+---
 
-**View current configuration:**
-```bash
-cd strategy/
-python survivor.py --show-config
-```
+#### **Available Strategies:**
+
+1.  **Survivor (`survivor`)**
+    *   A systematic options selling strategy based on NIFTY index movements.
+    *   **To Run:** The Survivor strategy uses its own set of command-line arguments for configuration. You should run its file directly.
+    *   **Example:**
+        ```bash
+        python strategy/survivor.py --symbol-initials NIFTY25JAN30 --pe-gap 25 --ce-gap 25
+        ```
+
+2.  **OI Tracker (`oi_tracker`)**
+    *   Tracks the change in open interest for NIFTY options and displays it in a live table.
+    *   **Configuration:** Before running, you must update the `strategy/configs/oi_tracker.yml` file with the correct `symbol_initials` for the desired expiry (e.g., `NIFTY24OCT`).
+    *   **To Run:**
+        ```bash
+        python system/main.py --strategy oi_tracker
+        ```
+
+---
 
 ### 4. Available Brokers
 
